@@ -1,0 +1,85 @@
+import {readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync} from 'node:fs';
+import {marked} from 'marked';
+
+const root = 'https://j-mogi.github.io';
+const blog = root + '/blog/';
+const store = 'https://play.google.com/store/apps/details?id=com.itbitlab.picfit';
+const esc = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const posts = readdirSync('posts').filter(f => f.endsWith('.md')).map(file => {
+  const [heading,meta,...body] = readFileSync('posts/'+file,'utf8').split(/\r?\n/);
+  const [date,category,short,description,image,badge] = meta.split(' | ');
+  const slug = file.slice(0,-3);
+  if (!heading.startsWith('# ') || !badge || !existsSync('assets/blog/'+image+'.png') ||
+      !/^[a-z0-9-]+$/.test(slug) || !Number.isFinite(Date.parse(date))) throw Error(file);
+  return {title:heading.slice(2),date,category,short,description,image,badge,slug,
+    path:'/blog/'+slug+'/',content:body.join('\n')};
+}).sort((a,b)=>b.date.localeCompare(a.date));
+const featured = posts.find(p=>p.slug==='photo-compress') ?? posts[0];
+const list = [featured,...posts.filter(p=>p!==featured)];
+const renderer = new marked.Renderer();
+renderer.image = ({href,text}) => {
+  if (!existsSync('.'+href)) throw Error(href);
+  return `<figure><a href="${esc(href)}"><img loading="lazy" width="1080" height="2400" src="${esc(href)}" alt="${esc(text)}"></a><figcaption>${esc(text)}</figcaption></figure>`;
+};
+function page(path,title,description,main,post) {
+  const url = root+path;
+  const image = root+(post?'/assets/blog/'+post.image+'.png':'/assets/jeju.png');
+  const schema = {'@context':'https://schema.org','@type':post?'BlogPosting':'Blog',
+    headline:title,description,url,image,inLanguage:'ko-KR',datePublished:post?.date,
+    author:{'@type':'Organization',name:'ITBIT LAB',url:root+'/'}};
+  return `<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} | ITBIT LAB</title>
+<meta name="description" content="${esc(description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="${post?'article':'website'}"><meta property="og:image" content="${image}">
+<meta property="og:url" content="${url}"><link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="ITBIT LAB Blog" href="/blog/rss.xml">
+<link rel="icon" href="/assets/symbol-A.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+<script defer src="/blog.js"></script></head><body>
+<header><a href="/"><img class="logo" src="/assets/logo-dark.svg" alt="ITBIT LAB 홈"></a>
+<div class="actions"><a href="/#apps">앱 소개</a><a href="/blog/" aria-current="page">블로그</a><a href="/#support">고객지원</a></div></header>
+<main>${main}</main>
+<footer><a href="/">© ITBIT LAB</a><a href="/blog/rss.xml">RSS</a><a href="/picfit/privacy/">개인정보처리방침</a></footer>
+</body></html>`;
+}
+const card = (p,big=false)=>`<a data-title="${esc(p.title)}" class="card ${big?'feature':''}" href="${p.path}">
+<div class="screen"><img alt="" src="/assets/blog/${p.image}.png"><strong>${esc(p.badge)}</strong></div>
+<div class="summary"><span class="kind">PicFit　/　${esc(p.category)}</span>
+<h2>${esc(p.short)}</h2><p>${esc(p.description)}</p><div class="meta"><time>${p.date}</time><span>읽기 ↗</span></div></div></a>`;
+
+mkdirSync('blog',{recursive:true});
+const index = `<div class="mast"><div><div class="label"><b></b>ITBIT LAB BLOG</div><h1>앱 활용 가이드</h1></div>
+<label hidden id="search"><input type="search" placeholder="가이드 검색" aria-label="가이드 검색"></label></div>
+<div class="cards">${list.map(p=>card(p,p===featured)).join('')}</div>
+<p hidden id="empty" role="status">일치하는 글이 없어요. 사진, 용량, 위치 등으로 검색해 보세요.</p>`;
+writeFileSync('blog/index.html',page('/blog/','ITBIT LAB 블로그 · 앱 활용 가이드','PicFit 사진 용량 줄이기, 일괄 압축, 크기 조절, 형식 변환, 위치 정보 삭제 방법을 알아보세요.',index));
+
+for (const [i,p] of list.entries()) {
+  const next=list[(i+1)%list.length];
+  const content=marked.parse(p.content,{renderer}).replaceAll('<p><figure>', '<figure>').replaceAll('</figure></p>', '</figure>');
+  const html=`<article class="post">
+  <a class="kind" href="/blog/">← 전체 글　 /　 ${esc(p.category)}</a>
+  <h1>${esc(p.title)}</h1><p class="by">ITBIT LAB　·　<time>${p.date}</time>　·　PicFit 1.0.4</p>
+  <div class="copy">${content}</div>
+  <aside hidden id="sale"><a href="${store}"><img data-src="/assets/blog/cover-B.png" width="1080" height="1350" alt="PicFit Pro 출시 기념 50% 할인"></a><p>Pro 평생 이용권　<del>9,900원</del> → <b>4,950원</b><br>2027년 1월 5일 오전 10시 42분 종료 (한국 시간)</p></aside>
+  <a class="install" href="${store}"><img src="/assets/icon.png" width="54" height="54" alt=""><div>PicFit 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>
+  <a class="more" href="${next.path}"><span class="kind">다음 글 →</span><br>${esc(next.short)}</a></article>`;
+  mkdirSync('.'+p.path,{recursive:true});
+  writeFileSync('.'+p.path+'index.html',page(p.path,p.title,p.description,html,p));
+}
+const paths=['/','/picfit/privacy/','/blog/',...posts.map(p=>p.path)];
+writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map(p=>'<url><loc>'+root+p+'</loc></url>').join('\n')}
+</urlset>`);
+writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+root+'/sitemap.xml\n');
+writeFileSync('blog/rss.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>ITBIT LAB 블로그</title><link>${blog}</link>
+<description>ITBIT LAB 앱 활용 가이드</description><language>ko</language>
+${posts.map(p=>`<item><title>${esc(p.title)}</title><link>${root+p.path}</link><guid>${root+p.path}</guid>
+<description>${esc(p.description)}</description><pubDate>${new Date(p.date).toUTCString()}</pubDate></item>`).join('\n')}
+</channel></rss>`);

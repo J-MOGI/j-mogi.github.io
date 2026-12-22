@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://j-mogi.github.io/sitemap.xml

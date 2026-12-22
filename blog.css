@@ -1,0 +1,76 @@
+[hidden]{display:none!important}
+body{max-width:1330px}
+header{border-bottom:1px solid var(--line)}
+header .actions{gap:clamp(16px,3vw,46px);font-weight:650}
+[aria-current],.kind,.meta span{color:var(--accent)}
+.mast,.meta,.install{display:flex;align-items:center;justify-content:space-between}
+.mast{padding:72px 0 46px;align-items:end}
+.mast h1,.post h1{font:800 clamp(36px,4.6vw,68px)/1.28 system-ui;letter-spacing:-.055em;margin:16px 0 0}
+input{border:1px solid #435675;border-radius:12px;background:#111d32;color:white;font:inherit;padding:13px 20px;width:100%}
+input::placeholder{color:#b8c5df}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:76px}
+.card{border-radius:22px;overflow:hidden;background:#141e30;border:1px solid #26344a;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:var(--accent);color:white}
+.screen{background:linear-gradient(125deg,#b5daff,#3776ff);position:relative;overflow:hidden;height:228px}
+.screen img{width:44%;position:absolute;top:14%;left:8%;border:6px solid #101726;border-radius:28px;transform:rotate(-7deg);box-shadow:0 14px 42px #061a4a55}
+.screen strong{position:absolute;right:5%;top:39%;color:white;background:#101827;font:800 clamp(16px,1.75vw,25px) Manrope;padding:12px 17px;border-radius:13px}
+.card:nth-child(2) .screen{background:linear-gradient(120deg,#cbf1ec,#209b92)}
+.card:nth-child(3) .screen{background:linear-gradient(120deg,#ffe8b8,#ea9961)}
+.card:nth-child(4) .screen{background:linear-gradient(120deg,#d3d7ff,#9576f7)}
+.card:nth-child(5) .screen{background:linear-gradient(120deg,#a4daff,#318bb7)}
+.summary{padding:36px;display:flex;flex-direction:column;flex:1}
+.summary h2{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.045em;line-height:1.4;margin:14px 0}
+.summary p,.by,.meta,figcaption{color:var(--muted)}
+.summary p{margin-bottom:30px}
+.meta{margin-top:auto;font-size:15px}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.feature .screen{height:100%;min-height:340px}
+.feature .screen img{width:52%;top:8%}
+.feature .screen strong{top:68%}
+.feature .summary{padding:clamp(30px,4vw,62px)}
+.feature h2{font-size:clamp(34px,3.4vw,48px);line-height:1.27}
+.kind{font-weight:700;font-size:16px}
+.post{display:block;background:none;margin:64px auto;max-width:760px}
+.post h1{font-size:clamp(31px,3.7vw,52px);margin:24px 0}
+.by{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:38px;font-size:15px}
+.copy{font-size:clamp(17px,1.55vw,20px);line-height:1.9;color:#e0e8fb;overflow-wrap:anywhere}
+.copy h2{margin:56px 0 16px;font-size:1.48em;line-height:1.45;color:white;letter-spacing:-.045em}
+.copy p{margin:1em 0}
+.copy li p{margin:.35em 0}
+.copy li::marker,.copy a{color:var(--accent)}
+.copy ol,.copy ul{padding-left:1.5em}
+figure,#sale{margin:32px 0;text-align:center;background:#141e30;border-radius:22px;padding:28px 16px}
+figure img,#sale img{margin:auto;width:min(100%,300px);height:auto;border-radius:18px}
+figcaption{font-size:16px;margin:16px auto 0}
+#sale img{width:min(100%,410px);margin-bottom:18px}
+.install{background:var(--blue);color:white;padding:22px;border-radius:16px;font-weight:bold;gap:16px}
+.install:hover{background:#1243ca;color:white}
+.install img{border-radius:14px}
+.install span{margin-left:auto;font-size:26px}
+.install small{letter-spacing:0;font-size:13px}
+.more{display:block;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);font-size:23px;font-weight:700}
+#empty{padding-bottom:100px}
+@media(max-width:780px){
+header .actions{font-size:14px;gap:16px}
+.mast{display:block;padding:38px 0 26px}
+#search{display:block;margin-top:25px}
+#search[hidden]{display:none}
+.cards{grid-template-columns:1fr;gap:22px}
+.feature{display:flex}
+.summary,.feature .summary{padding:23px}
+.feature h2{font-size:27px}
+.feature .screen,.screen{height:clamp(190px,52vw,280px);min-height:0}
+.screen img,.feature .screen img{width:min(49%,245px);border-width:4px;border-radius:20px}
+.post{margin:36px auto}
+.post h1{margin:17px 0}
+.copy h2{margin-top:36px}
+.more{font-size:20px}
+.install{padding:14px;gap:10px;font-size:16px}
+}
+@media(max-width:480px){
+header .logo{width:112px}
+header .actions{gap:12px;font-size:13px}
+header .actions a:first-child{display:none}
+.by{font-size:13px}
+.screen strong{padding:10px}
+}

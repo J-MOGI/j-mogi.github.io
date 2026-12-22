@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>ITBIT LAB 블로그</title><link>https://j-mogi.github.io/blog/</link>
+<description>ITBIT LAB 앱 활용 가이드</description><language>ko</language>
+<item><title>사진 여러 장 한 번에 압축하기, 이메일 첨부 용량이 초과됐을 때</title><link>https://j-mogi.github.io/blog/batch-compress/</link><guid>https://j-mogi.github.io/blog/batch-compress/</guid>
+<description>10MB 한도 안에 보고서와 사진 8장을 함께 넣는 방법입니다.</description><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>JPG·PNG·WebP 변환 방법, 블로그 사진과 투명 로고는 어떤 형식으로 저장할까?</title><link>https://j-mogi.github.io/blog/image-convert/</link><guid>https://j-mogi.github.io/blog/image-convert/</guid>
+<description>JPG, PNG, WebP를 구분하고 사진 형식을 바꾸는 방법입니다.</description><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>갤럭시 사진 용량 줄이기, 이력서 사진을 200KB 이하로 맞추는 방법</title><link>https://j-mogi.github.io/blog/photo-compress/</link><guid>https://j-mogi.github.io/blog/photo-compress/</guid>
+<description>이력서 제출 전 확인할 용량과 해상도, 압축 전후 비교 방법을 알아보세요.</description><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>상품 사진 크기 조절하기, 가로와 세로 사진의 긴 변을 한 번에 맞추는 법</title><link>https://j-mogi.github.io/blog/photo-resize/</link><guid>https://j-mogi.github.io/blog/photo-resize/</guid>
+<description>비율, 픽셀, 긴 변 중 내 사진에 맞는 기준을 골라 보세요.</description><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>중고거래 사진 올리기 전, 갤럭시 사진 위치 정보 삭제하고 확인하는 법</title><link>https://j-mogi.github.io/blog/remove-exif/</link><guid>https://j-mogi.github.io/blog/remove-exif/</guid>
+<description>파일에 기록된 정보와 사진 속에서 직접 확인할 내용을 짚어봅니다.</description><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
+</channel></rss>
