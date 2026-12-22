@@ -1,1 +1,64 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ITBIT LAB · PicFit</title><style>body{font:18px/1.65 system-ui;color:#15213d;background:#f4f8ff;margin:12vh auto;padding:0 7%;max-width:700px}a,header{color:#155beb}h1{font-size:3rem;margin:.4em 0}p{word-break:keep-all}</style><header>ITBIT LAB</header><h1>PicFit</h1><p>사진 용량 줄이기, 크기 조절, 형식 변환과 메타데이터 삭제를 기기에서 한 번에 처리하세요.</p><p><a href="picfit/privacy/">개인정보처리방침</a> · <a href="picfit/privacy/#en">Privacy Policy</a></p><hr><p>고객지원 · Support<br><a href="mailto:itbit.lab@hotmail.com">itbit.lab@hotmail.com</a></p></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITBIT LAB · PicFit 사진 용량 줄이기, 이미지 압축</title>
+<meta name="description" content="ITBIT LAB이 만든 PicFit으로 사진 용량 줄이기, 크기 조절, 형식 변환과 위치 정보 삭제를 한 번에. Android에서 무료로 시작하세요.">
+<meta name="theme-color" content="#090e19">
+<meta property="og:title" content="ITBIT LAB · PicFit">
+<meta property="og:description" content="여러 장의 사진을 한 번에 압축하세요. 편집은 내 기기에서.">
+<meta property="og:image" content="https://j-mogi.github.io/assets/jeju.png">
+<link rel="canonical" href="https://j-mogi.github.io/">
+<link rel="icon" href="assets/symbol-A.svg">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header id="top">
+ <a href="#top"><img class="logo" src="assets/logo-dark.svg" alt="ITBIT LAB"></a>
+ <nav id="nav"><a href="#apps" data-en="Apps">앱 소개</a><a href="#about" data-en="Our studio">연구소 이야기</a><a href="#support" data-en="Support">고객지원</a></nav>
+ <div class="actions">
+ <button id="lang" lang="en" aria-label="English">EN</button>
+ <a class="button contact" href="mailto:itbit.lab@hotmail.com"><span data-en="Contact">문의하기</span> ↗</a>
+ <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+ <section class="hero">
+ <div class="intro"><div class="label"><b></b>Independent app studio</div>
+ <h1>ITBIT LAB</h1>
+ <p data-en="We make everyday tasks simpler.">일상의 번거로움을 줄이는 앱을 만듭니다.</p>
+ <a class="button" href="#apps"><span data-en="Explore apps">앱 둘러보기</span><span aria-hidden="true">↓</span></a></div>
+ <div class="art"><img src="assets/orbit.svg" alt=""></div>
+ </section>
+ <section id="apps">
+ <div class="row"><h2 class="label">Our apps</h2><small>01　/　01</small></div>
+ <article>
+ <div class="info"><h3><img src="assets/icon.png" alt="">PicFit</h3>
+ <p data-en="Batch compression, resizing and conversion">사진 압축 · 크기 조절 · 형식 변환</p>
+ <a class="link" href="https://play.google.com/store/apps/details?id=com.itbitlab.picfit"><span data-en="Get it on Google Play">Google Play에서 받기</span> ↗</a></div>
+ <div class="compare">
+ <img src="assets/jeju-200.jpg" alt="제주 해안 풍경" fetchpriority="high">
+ <img class="before" src="assets/jeju.png" alt="">
+ <span class="tag"><span data-en="Original">원본</span>　3.21 MB</span>
+ <span class="tag after"><span data-en="Compressed">압축</span>　197.97 KB</span>
+ <div class="bar"><span>‹　›</span></div>
+ <input id="slider" type="range" min="0" max="100" value="50" aria-label="원본 사진 표시 비율">
+ </div>
+ </article>
+ <p class="hint" data-en="Drag the divider to compare the original with PicFit’s 200 KB result.">가운데 선을 움직여 원본과 PicFit에서 200 KB 이하로 압축한 사진을 비교해 보세요.</p>
+ </section>
+ <section id="about" class="split"><h2 class="label">Our studio</h2><div>
+ <h3 data-en="Why we built PicFit">PicFit을 만든 이유</h3>
+ <p data-en="A form asks for a photo under 200 KB. Which quality setting should you pick? We built PicFit so you can enter the limit directly and check the result before saving a copy.">사진 첨부 한도는 200 KB인데, 화질을 몇 퍼센트로 낮춰야 할까요? 여러 번 저장하며 확인하는 수고를 덜려고 PicFit을 만들었어요. 목표 용량을 입력하고 결과를 확인한 뒤 사본으로 저장하세요.</p>
+ <p data-en="Editing happens on your device. Your original stays intact.">편집은 기기 안에서 이루어지고 원본은 그대로 남습니다.</p></div></section>
+ <section id="support" class="split"><h2 class="label">Support</h2><div>
+ <h3 data-en="How can we help?">무엇을 도와드릴까요?</h3>
+ <details><summary data-en="How many photos can I edit at once?">한 번에 몇 장까지 편집할 수 있나요?</summary><p data-en="Edit up to 5 photos at once for free or up to 100 with PicFit Pro.">무료로 최대 5장, PicFit Pro로 최대 100장까지 한 번에 처리할 수 있어요.</p></details>
+ <details><summary data-en="How do I restore my Pro purchase?">Pro 구매를 어떻게 복원하나요?</summary><p data-en="Use the Google Play account you purchased with. Open PicFit Pro and tap Restore purchase.">구매할 때 사용한 Google Play 계정으로 PicFit을 열고 Pro 화면에서 ‘구매 복원’을 눌러 주세요.</p></details>
+ <a class="link" href="mailto:itbit.lab@hotmail.com">itbit.lab@hotmail.com ↗</a></div></section>
+</main>
+<footer><a href="#top">© ITBIT LAB ↑</a><a id="privacy" href="picfit/privacy/" data-en="PicFit Privacy Policy">PicFit 개인정보처리방침</a></footer>
+</body></html>
