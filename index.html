@@ -17,6 +17,7 @@
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 <header id="top">
@@ -41,7 +42,7 @@
  <article>
  <div class="info"><h3><img src="assets/icon.png" alt="">PicFit</h3>
  <p data-en="Batch compression, resizing and conversion">사진 압축 · 크기 조절 · 형식 변환</p>
- <a class="link" href="https://play.google.com/store/apps/details?id=com.itbitlab.picfit"><span data-en="Get it on Google Play">Google Play에서 받기</span> ↗</a></div>
+ <a data-picfit="home" class="link" href="https://play.google.com/store/apps/details?id=com.itbitlab.picfit"><span data-en="Get it on Google Play">Google Play에서 받기</span> ↗</a></div>
  <div class="compare">
  <img src="assets/jeju-200.jpg" alt="제주 해안 풍경" fetchpriority="high">
  <img class="before" src="assets/jeju.png" alt="">
@@ -64,5 +65,5 @@
  <details><summary data-en="How do I restore my Pro purchase?">Pro 구매를 어떻게 복원하나요?</summary><p data-en="Use the Google Play account you purchased with. Open PicFit Pro and tap Restore purchase.">구매할 때 사용한 Google Play 계정으로 PicFit을 열고 Pro 화면에서 ‘구매 복원’을 눌러 주세요.</p></details>
  <a class="link" href="mailto:itbit.lab@hotmail.com">itbit.lab@hotmail.com ↗</a></div></section>
 </main>
-<footer><a href="#top">© ITBIT LAB ↑</a><a id="privacy" href="picfit/privacy/" data-en="PicFit Privacy Policy">PicFit 개인정보처리방침</a></footer>
+<footer><a href="#top">© ITBIT LAB ↑</a><a id="privacy" href="picfit/privacy/" data-en="PicFit Privacy Policy">PicFit 개인정보처리방침</a><button hidden id="analytics-settings" data-en="Analytics settings">방문 통계 설정</button></footer>
 </body></html>

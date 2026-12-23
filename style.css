@@ -85,3 +85,9 @@ h1{font-size:min(17vw,96px);margin:14px 0 12px}
 .blog-link{margin:-38px 0 42px;font-weight:700;color:var(--accent)}
 @media(min-width:781px) and (max-width:1130px){nav{gap:17px;font-size:15px}.logo{width:142px}.actions{gap:10px}.contact{font-size:15px;padding:0 12px;gap:10px}}
 @media(max-width:780px){.blog-link{margin:-15px 0 28px}}
+
+footer{flex-wrap:wrap}
+#analytics-settings{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline}
+#analytics-panel{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(490px,92vw);box-sizing:border-box;padding:18px;background:white;color:#172341;box-shadow:0 5px 32px #08194130;border:1px solid #dae4f4;border-radius:18px;font:14px/1.6 system-ui;z-index:999;max-height:75vh;overflow:auto}
+#analytics-panel p{margin:0 0 12px;color:inherit;font:inherit}
+#analytics-panel button{background:#eff4ff;color:#134cad;font:600 14px system-ui;cursor:pointer;border:none;border-radius:9px;padding:11px 18px;margin-right:8px}
