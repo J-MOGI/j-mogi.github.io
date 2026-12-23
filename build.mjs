@@ -14,7 +14,7 @@ const posts = readdirSync('posts').filter(f => f.endsWith('.md')).map(file => {
   return {title:heading.slice(2),date,category,short,description,image,badge,slug,
     path:'/blog/'+slug+'/',content:body.join('\n')};
 }).sort((a,b)=>b.date.localeCompare(a.date));
-const featured = posts.find(p=>p.slug==='photo-compress') ?? posts[0];
+const featured = posts[0];
 const list = [featured,...posts.filter(p=>p!==featured)];
 const renderer = new marked.Renderer();
 renderer.image = ({href,text}) => {
@@ -37,9 +37,9 @@ function page(path,title,description,main,post) {
 <meta property="og:type" content="${post?'article':'website'}"><meta property="og:image" content="${image}">
 <meta property="og:url" content="${url}"><link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="ITBIT LAB Blog" href="/blog/rss.xml">
-<link rel="icon" href="/assets/symbol-A.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css">
+<link rel="icon" href="/assets/symbol-A.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css?v=2">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
-<script defer src="/blog.js"></script><script defer src="/analytics.js"></script>
+<script defer src="/blog.js?v=2"></script><script defer src="/analytics.js"></script>
 </head><body>
 <header><a href="/"><img class="logo" src="/assets/logo-dark.svg" alt="ITBIT LAB 홈"></a>
 <div class="actions"><a href="/#apps">앱 소개</a><a href="/blog/" aria-current="page">블로그</a><a href="/#support">고객지원</a></div></header>
@@ -48,13 +48,19 @@ function page(path,title,description,main,post) {
 </body></html>`;
 }
 const card = (p,big=false)=>`<a data-title="${esc(p.title)}" class="card ${big?'feature':''}" href="${p.path}">
-<div class="screen"><img alt="" src="/assets/blog/${p.image}.png"><strong>${esc(p.badge)}</strong></div>
+<div class="screen"><img loading="${big?'eager':'lazy'}" alt="" src="/assets/blog/${p.image}.png"><strong>${esc(p.badge)}</strong></div>
 <div class="summary"><span class="kind">PicFit　/　${esc(p.category)}</span>
 <h2>${esc(p.short)}</h2><p>${esc(p.description)}</p><div class="meta"><time>${p.date}</time><span>읽기 ↗</span></div></div></a>`;
 
 mkdirSync('blog',{recursive:true});
 const index = `<div class="mast"><div><div class="label"><b></b>ITBIT LAB BLOG</div><h1>앱 활용 가이드</h1></div>
 <label hidden id="search"><input type="search" placeholder="가이드 검색" aria-label="가이드 검색"></label></div>
+<div class="contents" aria-labelledby="toc-title">
+<div class="toc-head"><h2 id="toc-title">글 목차 <span id="total" aria-live="polite">${list.length}개</span></h2><span>최신순</span></div>
+<div id="topics" role="group" aria-label="주제별 보기" hidden>${['전체',...new Set(list.map(p=>p.category))].map((c,i)=>`<button type="button" aria-pressed="${i===0}">${esc(c)}</button>`).join('')}</div>
+<ol id="toc">${list.map(p=>`<li data-topic="${esc(p.category)}"><a href="${p.path}"><span>${esc(p.category)}</span><strong>${esc(p.title)}</strong><time datetime="${p.date}">${p.date.slice(5).replace('-','.')}</time></a></li>`).join('')}</ol>
+<button id="expand" type="button" aria-controls="toc" aria-expanded="false" hidden>전체 목차 보기</button>
+</div>
 <div class="cards">${list.map(p=>card(p,p===featured)).join('')}</div>
 <p hidden id="empty" role="status">일치하는 글이 없어요. 사진, 용량, 위치 등으로 검색해 보세요.</p>`;
 writeFileSync('blog/index.html',page('/blog/','ITBIT LAB 블로그 · 앱 활용 가이드','PicFit 사진 용량 줄이기, 일괄 압축, 크기 조절, 형식 변환, 위치 정보 삭제 방법을 알아보세요.',index));
