@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 크기 50% 줄이기, 픽셀 수와 파일 용량이 다르게 변하는 이유 | ITBIT LAB</title>
+<meta name="description" content="4000×3000 사진으로 50% 축소 뒤의 해상도와 전체 화소 수를 계산해 봅니다.">
+<meta property="og:title" content="사진 크기 50% 줄이기, 픽셀 수와 파일 용량이 다르게 변하는 이유">
+<meta property="og:description" content="4000×3000 사진으로 50% 축소 뒤의 해상도와 전체 화소 수를 계산해 봅니다.">
+<meta property="og:type" content="article"><meta property="og:image" content="https://j-mogi.github.io/assets/blog/resize.png">
+<meta property="og:url" content="https://j-mogi.github.io/blog/resize-percent/"><link rel="canonical" href="https://j-mogi.github.io/blog/resize-percent/">
+<link rel="alternate" type="application/rss+xml" title="ITBIT LAB Blog" href="/blog/rss.xml">
+<link rel="icon" href="/assets/symbol-A.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"사진 크기 50% 줄이기, 픽셀 수와 파일 용량이 다르게 변하는 이유","description":"4000×3000 사진으로 50% 축소 뒤의 해상도와 전체 화소 수를 계산해 봅니다.","url":"https://j-mogi.github.io/blog/resize-percent/","image":"https://j-mogi.github.io/assets/blog/resize.png","inLanguage":"ko-KR","datePublished":"2026-12-23","author":{"@type":"Organization","name":"ITBIT LAB","url":"https://j-mogi.github.io/"}}</script>
+<script defer src="/blog.js"></script><script defer src="/analytics.js"></script>
+</head><body>
+<header><a href="/"><img class="logo" src="/assets/logo-dark.svg" alt="ITBIT LAB 홈"></a>
+<div class="actions"><a href="/#apps">앱 소개</a><a href="/blog/" aria-current="page">블로그</a><a href="/#support">고객지원</a></div></header>
+<main><article class="post">
+  <a class="kind" href="/blog/">← 전체 글　 /　 크기 조절</a>
+  <h1>사진 크기 50% 줄이기, 픽셀 수와 파일 용량이 다르게 변하는 이유</h1><p class="by">ITBIT LAB　·　<time>2026-12-23</time>　·　PicFit 1.0.4</p>
+  <div class="copy"><p>4000×3000 사진을 절반 크기로 줄여 달라는 요청을 받았나요? 상대방이 원하는 것이 가로 2000픽셀인지, 6MB 파일을 3MB로 만드는 일인지에 따라 누를 메뉴가 달라집니다.</p>
+<h2>1200만 화소가 300만 화소로 바뀌는 과정</h2>
+<p>PicFit ‘크기 조절’에서 ‘비율’을 50%로 설정하면 가로 4000은 2000으로, 세로 3000은 1500으로 줄어요. 두 변이 각각 절반이므로 화면을 채우는 점의 수는 원래의 4분의 1입니다.</p>
+<p>반면 저장 용량은 사진의 무늬와 JPG 압축 결과에 따라 달라집니다. 6MB 사진이 정확히 1.5MB가 된다고 예상하기는 어려워요.</p>
+<h2>여러 장을 줄일 때 고르는 기준</h2>
+<ul>
+<li>같은 카메라로 찍은 사진을 모두 절반 크기로 만들려면 ‘비율’을 씁니다.</li>
+<li>서로 다른 휴대폰 사진의 최대 길이를 맞추려면 <a href="/blog/photo-resize/">긴 변 기준</a>을 선택하세요.</li>
+<li>파일 하나가 3MB 이하여야 한다면 ‘용량 줄이기’에서 목표를 3MB로 지정하세요.</li>
+</ul>
+</div>
+  <aside hidden id="sale"><a data-picfit="blog_promo" href="https://play.google.com/store/apps/details?id=com.itbitlab.picfit"><img data-src="/assets/blog/cover-B.png" width="1080" height="1350" alt="PicFit Pro 출시 기념 50% 할인"></a><p>Pro 평생 이용권　<del>9,900원</del> → <b>4,950원</b><br>2027년 1월 5일 오전 10시 42분 종료 (한국 시간)</p></aside>
+  <a class="install" data-picfit="blog_download" href="https://play.google.com/store/apps/details?id=com.itbitlab.picfit"><img src="/assets/icon.png" width="54" height="54" alt=""><div>PicFit 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>
+  <a class="more" href="/blog/save-failed/"><span class="kind">다음 글 →</span><br>20장 중 3장만 저장되지 않았다면?</a></article></main>
+<footer><a href="/">© ITBIT LAB</a><a href="/blog/rss.xml">RSS</a><a href="/picfit/privacy/">개인정보처리방침</a><button hidden id="analytics-settings" data-en="Analytics settings">방문 통계 설정</button></footer>
+</body></html>

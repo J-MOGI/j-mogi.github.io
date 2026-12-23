@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>ITBIT LAB 블로그</title><link>https://j-mogi.github.io/blog/</link>
 <description>ITBIT LAB 앱 활용 가이드</description><language>ko</language>
+<item><title>갤럭시 사진 파일명 일괄 변경하기, 여행 사진에 순서대로 번호 붙이기</title><link>https://j-mogi.github.io/blog/batch-rename/</link><guid>https://j-mogi.github.io/blog/batch-rename/</guid>
+<description>PicFit Pro에서 파일명 앞부분과 시작 번호를 정하고 중복 이름을 피하는 방법입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>자주 쓰는 사진 압축 설정 저장하기, PicFit 프리셋 사용법</title><link>https://j-mogi.github.io/blog/compression-preset/</link><guid>https://j-mogi.github.io/blog/compression-preset/</guid>
+<description>반복 제출용 압축 설정을 저장하고 기본 목표 용량과 프리셋을 구분해 활용해 보세요.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>영수증 사진 용량 줄이기, 작은 글씨와 금액을 선명하게 남기는 법</title><link>https://j-mogi.github.io/blog/document-photo/</link><guid>https://j-mogi.github.io/blog/document-photo/</guid>
+<description>긴 영수증의 빈 공간을 줄이고 날짜, 금액, 품목을 기준으로 압축 결과를 확인합니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>사진 촬영 날짜 삭제하기, 갤러리에 날짜가 계속 보이는 이유</title><link>https://j-mogi.github.io/blog/exif-date/</link><guid>https://j-mogi.github.io/blog/exif-date/</guid>
+<description>JPEG 촬영 시각과 파일 저장 시각의 차이를 살펴보고 카메라 기종을 따로 지워 봅니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>PicFit 작업 기록 삭제하면 갤러리 사진도 사라질까?</title><link>https://j-mogi.github.io/blog/history-delete/</link><guid>https://j-mogi.github.io/blog/history-delete/</guid>
+<description>기록 한 건 삭제, 전체 삭제, 없는 사진 기록 정리와 앞으로의 기록 저장 끄기를 구분합니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>사진 정보 삭제 후 용량이 커졌다면? JPEG 화질 유지와 PNG 저장 차이</title><link>https://j-mogi.github.io/blog/jpeg-metadata/</link><guid>https://j-mogi.github.io/blog/jpeg-metadata/</guid>
+<description>정보 삭제 결과가 PNG로 저장되는 조건과 원본 해상도를 유지하려면 확인할 설정을 짚습니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>JPG 화질 80%로 줄이면 용량은 얼마나 작아질까?</title><link>https://j-mogi.github.io/blog/jpg-quality/</link><guid>https://j-mogi.github.io/blog/jpg-quality/</guid>
+<description>사진 두 장을 같은 화질로 저장해도 파일 크기가 다른 이유와 압축 기준을 고르는 법입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>사진 1MB는 몇 KB일까? 용량을 맞춰도 업로드가 안 될 때</title><link>https://j-mogi.github.io/blog/kb-mb/</link><guid>https://j-mogi.github.io/blog/kb-mb/</guid>
+<description>PicFit의 KB·MB 계산 기준과 반올림, 파일당 한도와 전체 한도를 구분하는 방법입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>증명사진 354×472 픽셀 맞추기, 얼굴이 길어지지 않게 줄이는 법</title><link>https://j-mogi.github.io/blog/passport-pixels/</link><guid>https://j-mogi.github.io/blog/passport-pixels/</guid>
+<description>354×472px를 요구하는 신청서를 예로 들어 자르기와 크기 조절 순서를 알아봅니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>사진 크기 50% 줄이기, 픽셀 수와 파일 용량이 다르게 변하는 이유</title><link>https://j-mogi.github.io/blog/resize-percent/</link><guid>https://j-mogi.github.io/blog/resize-percent/</guid>
+<description>4000×3000 사진으로 50% 축소 뒤의 해상도와 전체 화소 수를 계산해 봅니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>사진 일괄 저장 실패했을 때, 성공한 사진 빼고 다시 처리하는 법</title><link>https://j-mogi.github.io/blog/save-failed/</link><guid>https://j-mogi.github.io/blog/save-failed/</guid>
+<description>저장 공간 부족과 사진 처리 오류를 나눠 확인하고 중복 사본을 줄이는 순서입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>PicFit 저장 위치 찾기, 갤럭시 갤러리에서 압축한 사진이 안 보일 때</title><link>https://j-mogi.github.io/blog/saved-folder/</link><guid>https://j-mogi.github.io/blog/saved-folder/</guid>
+<description>내 파일 앱에서 Pictures/PicFit을 찾고 원본과 사본을 구분해 첨부하는 방법입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>스크린샷 용량 줄이기, 긴 캡처 글씨가 깨지지 않게 보내는 법</title><link>https://j-mogi.github.io/blog/screenshot-text/</link><guid>https://j-mogi.github.io/blog/screenshot-text/</guid>
+<description>1080×12000px 화면을 예로 들어 긴 스크린샷을 나눠 저장할 때의 차이를 설명합니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>투명 PNG 배경이 흰색으로 바뀌었을 때 원인과 확인 방법</title><link>https://j-mogi.github.io/blog/transparent-logo/</link><guid>https://j-mogi.github.io/blog/transparent-logo/</guid>
+<description>로고를 어두운 바탕 위에 올려 투명도를 확인하고 JPG로 저장하기 전에 원본을 지키는 법입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>안드로이드에서 WebP를 JPG로 변환하기, 파일 선택창에 사진이 안 뜰 때</title><link>https://j-mogi.github.io/blog/webp-jpg/</link><guid>https://j-mogi.github.io/blog/webp-jpg/</guid>
+<description>확장자를 바꾸지 않고 JPG 사본을 만든 뒤 업로드 오류의 원인을 확인하는 순서입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>사진 여러 장 한 번에 압축하기, 이메일 첨부 용량이 초과됐을 때</title><link>https://j-mogi.github.io/blog/batch-compress/</link><guid>https://j-mogi.github.io/blog/batch-compress/</guid>
 <description>10MB 한도 안에 보고서와 사진 8장을 함께 넣는 방법입니다.</description><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>JPG·PNG·WebP 변환 방법, 블로그 사진과 투명 로고는 어떤 형식으로 저장할까?</title><link>https://j-mogi.github.io/blog/image-convert/</link><guid>https://j-mogi.github.io/blog/image-convert/</guid>
