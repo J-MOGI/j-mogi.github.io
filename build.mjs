@@ -39,17 +39,17 @@ function page(path,title,description,main,post) {
 <link rel="alternate" type="application/rss+xml" title="ITBIT LAB Blog" href="/blog/rss.xml">
 <link rel="icon" href="/assets/symbol-A.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css?v=2">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
-<script defer src="/blog.js?v=2"></script><script defer src="/analytics.js"></script>
+<script defer src="/blog.js?v=3"></script><script defer src="/analytics.js"></script>
 </head><body>
 <header><a href="/"><img class="logo" src="/assets/logo-dark.svg" alt="ITBIT LAB 홈"></a>
 <div class="actions"><a href="/#apps">앱 소개</a><a href="/blog/" aria-current="page">블로그</a><a href="/#support">고객지원</a></div></header>
 <main>${main}</main>
-<footer><a href="/">© ITBIT LAB</a><a href="/blog/rss.xml">RSS</a><a href="/picfit/privacy/">개인정보처리방침</a><button hidden id="analytics-settings" data-en="Analytics settings">방문 통계 설정</button></footer>
+<footer><a href="/">© ITBIT LAB</a><a href="/blog/rss.xml">RSS</a><a href="${post?.category === "Routick" ? "/routick/privacy/" : "/picfit/privacy/"}">개인정보처리방침</a><button hidden id="analytics-settings" data-en="Analytics settings">방문 통계 설정</button></footer>
 </body></html>`;
 }
 const card = (p,big=false)=>`<a data-title="${esc(p.title)}" class="card ${big?'feature':''}" href="${p.path}">
 <div class="screen"><img loading="${big?'eager':'lazy'}" alt="" src="/assets/blog/${p.image}.png"><strong>${esc(p.badge)}</strong></div>
-<div class="summary"><span class="kind">PicFit　/　${esc(p.category)}</span>
+<div class="summary"><span class="kind">${p.category === "Routick" ? "Routick　/　루틴 타이머" : "PicFit　/　"+esc(p.category)}</span>
 <h2>${esc(p.short)}</h2><p>${esc(p.description)}</p><div class="meta"><time>${p.date}</time><span>읽기 ↗</span></div></div></a>`;
 
 mkdirSync('blog',{recursive:true});
@@ -63,17 +63,19 @@ const index = `<div class="mast"><div><div class="label"><b></b>ITBIT LAB BLOG</
 </div>
 <div class="cards">${list.map(p=>card(p,p===featured)).join('')}</div>
 <p hidden id="empty" role="status">일치하는 글이 없어요. 사진, 용량, 위치 등으로 검색해 보세요.</p>`;
-writeFileSync('blog/index.html',page('/blog/','ITBIT LAB 블로그 · 앱 활용 가이드','PicFit 사진 용량 줄이기, 일괄 압축, 크기 조절, 형식 변환, 위치 정보 삭제 방법을 알아보세요.',index));
+writeFileSync('blog/index.html',page('/blog/','ITBIT LAB 블로그 · 앱 활용 가이드','루틱 루틴 타이머와 PicFit 사진 편집 활용법을 확인하세요.',index));
 
 for (const [i,p] of list.entries()) {
+  const routick = p.category === "Routick";
   const next=list[(i+1)%list.length];
   const content=marked.parse(p.content,{renderer}).replaceAll('<p><figure>', '<figure>').replaceAll('</figure></p>', '</figure>');
   const html=`<article class="post">
   <a class="kind" href="/blog/">← 전체 글　 /　 ${esc(p.category)}</a>
-  <h1>${esc(p.title)}</h1><p class="by">ITBIT LAB　·　<time>${p.date}</time>　·　PicFit 1.0.4</p>
+  <h1>${esc(p.title)}</h1><p class="by">ITBIT LAB　·　<time>${p.date}</time>　·　${routick ? "Routick 1.0.2" : "PicFit 1.0.4"}</p>
   <div class="copy">${content}</div>
-  <aside hidden id="sale"><a data-picfit="blog_promo" href="${store}"><img data-src="/assets/blog/cover-B.png" width="1080" height="1350" alt="PicFit Pro 출시 기념 50% 할인"></a><p>Pro 평생 이용권　<del>9,900원</del> → <b>4,950원</b><br>2027년 1월 5일 오전 10시 42분 종료 (한국 시간)</p></aside>
-  <a class="install" data-picfit="blog_download" href="${store}"><img src="/assets/icon.png" width="54" height="54" alt=""><div>PicFit 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>
+  ${routick ? `<aside hidden id="sale" data-end="2027-01-11T16:00:00+09:00"><p><strong>Routick Pro 출시 기념 50% 할인</strong><br>한국 평생 이용권 <del>9,900원</del> → <b>4,950원</b><br>2027년 1월 11일 오후 4시까지 (한국 시간)</p></aside>
+  <a class="install" href="https://play.google.com/store/apps/details?id=com.itbitlab.routick"><img src="/routick/icon.png" width="54" height="54" alt=""><div>Routick 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>` : `<aside hidden id="sale"><a data-picfit="blog_promo" href="${store}"><img data-src="/assets/blog/cover-B.png" width="1080" height="1350" alt="PicFit Pro 출시 기념 50% 할인"></a><p>Pro 평생 이용권　<del>9,900원</del> → <b>4,950원</b><br>2027년 1월 5일 오전 10시 42분 종료 (한국 시간)</p></aside>
+  <a class="install" data-picfit="blog_download" href="${store}"><img src="/assets/icon.png" width="54" height="54" alt=""><div>PicFit 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>`}
   <a class="more" href="${next.path}"><span class="kind">다음 글 →</span><br>${esc(next.short)}</a></article>`;
   mkdirSync('.'+p.path,{recursive:true});
   writeFileSync('.'+p.path+'index.html',page(p.path,p.title,p.description,html,p));

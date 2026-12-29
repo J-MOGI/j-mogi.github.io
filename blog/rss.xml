@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>ITBIT LAB 블로그</title><link>https://j-mogi.github.io/blog/</link>
 <description>ITBIT LAB 앱 활용 가이드</description><language>ko</language>
+<item><title>25분 집중 타이머 쓰기, 빠른 타이머에서 공부 루틴까지</title><link>https://j-mogi.github.io/blog/routick-focus/</link><guid>https://j-mogi.github.io/blog/routick-focus/</guid>
+<description>한 번의 집중은 빠른 타이머로, 휴식까지 이어지는 공부는 저장한 루틴으로 실행하세요.</description><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>운동 인터벌 타이머 만들기, 40초 운동과 20초 휴식 반복</title><link>https://j-mogi.github.io/blog/routick-interval/</link><guid>https://j-mogi.github.io/blog/routick-interval/</guid>
+<description>반복 그룹으로 같은 세트를 묶고 음성 안내로 단계 전환을 들어 보세요.</description><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>아침 루틴 타이머로 출근 준비 시작 시간 역산하기</title><link>https://j-mogi.github.io/blog/routick-morning/</link><guid>https://j-mogi.github.io/blog/routick-morning/</guid>
+<description>준비 시간과 여유 시간을 따로 잡고, 평일에만 시작 알림을 받아 보세요.</description><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>루틴 실행 기록 읽기, 주간 달성률과 월간 통계 활용법</title><link>https://j-mogi.github.io/blog/routick-stats/</link><guid>https://j-mogi.github.io/blog/routick-stats/</guid>
+<description>완료 횟수, 평균 실행 시간, 연속 달성 일수를 읽고 다음 주 루틴을 조정하세요.</description><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>안드로이드 홈 화면에 루틴 타이머 위젯 추가하기</title><link>https://j-mogi.github.io/blog/routick-widgets/</link><guid>https://j-mogi.github.io/blog/routick-widgets/</guid>
+<description>소형 위젯에서 루틴을 고르고, 중형과 대형 위젯에 어떤 정보가 보이는지 확인하세요.</description><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>갤럭시 사진 파일명 일괄 변경하기, 여행 사진에 순서대로 번호 붙이기</title><link>https://j-mogi.github.io/blog/batch-rename/</link><guid>https://j-mogi.github.io/blog/batch-rename/</guid>
 <description>PicFit Pro에서 파일명 앞부분과 시작 번호를 정하고 중복 이름을 피하는 방법입니다.</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>자주 쓰는 사진 압축 설정 저장하기, PicFit 프리셋 사용법</title><link>https://j-mogi.github.io/blog/compression-preset/</link><guid>https://j-mogi.github.io/blog/compression-preset/</guid>

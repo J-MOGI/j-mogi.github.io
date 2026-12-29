@@ -45,7 +45,7 @@ if (search && topics) {
 }
 const sale = document.querySelector('#sale');
 if (sale) {
-  const end = Date.parse('2027-01-05T10:42:00+09:00');
+  const end = Date.parse(sale.dataset.end || '2027-01-05T10:42:00+09:00');
   let timer;
   function refresh() {
     clearTimeout(timer);
@@ -53,7 +53,7 @@ if (sale) {
     sale.hidden = left <= 0;
     if (sale.hidden) return;
     const img = sale.querySelector('img');
-    if (!img.hasAttribute('src')) img.src = img.dataset.src;
+    if (img && !img.hasAttribute('src')) img.src = img.dataset.src;
     timer = setTimeout(refresh, Math.min(left, 86400000));
   }
   refresh();
