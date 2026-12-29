@@ -16,8 +16,8 @@
   function translate() {
     const english = document.documentElement.lang === 'en';
     notice.textContent = english
-      ? 'With your permission, ITBIT LAB uses Google Analytics cookies to measure page visits and PicFit download clicks. Change your choice anytime in Analytics settings below.'
-      : '동의하시면 ITBIT LAB이 Google 애널리틱스 쿠키를 사용해 페이지 방문과 PicFit 다운로드 클릭 정보를 Google에 전송합니다. 하단 방문 통계 설정에서 언제든 변경할 수 있어요.';
+      ? 'With your permission, ITBIT LAB uses Google Analytics cookies to measure page visits and clicks on PicFit and Routick download links. Change your choice anytime in Analytics settings below.'
+      : '동의하시면 ITBIT LAB이 Google 애널리틱스 쿠키를 사용해 페이지 방문과 PicFit 및 Routick 다운로드 클릭 정보를 Google에 전송합니다. 하단 방문 통계 설정에서 언제든 변경할 수 있어요.';
     accept.textContent = english ? 'Allow' : '동의';
     decline.textContent = english ? 'Decline' : '거절';
   }
@@ -46,10 +46,11 @@
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(tag);
     function track(event) {
-      const link = event.target.closest('a[data-picfit]');
+      const link = event.target.closest('a[data-picfit], a[data-routick]');
       if (!link || event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
-      gtag('event', 'picfit_download_click', {
-        send_to: id, link_placement: link.dataset.picfit, link_url: link.href
+      const app = link.hasAttribute('data-routick') ? 'routick' : 'picfit';
+      gtag('event', app + '_download_click', {
+        send_to: id, link_placement: link.dataset[app], link_url: link.href
       });
     }
     document.addEventListener('click', track);
