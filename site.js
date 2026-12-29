@@ -16,7 +16,7 @@ function setLanguage(en) {
   slider.setAttribute('aria-label', en ? 'Original photo percentage' : '원본 사진 표시 비율');
   $('.compare img').alt = en ? 'Jeju coast' : '제주 해안 풍경';
   $('#privacy').href = en ? 'picfit/privacy/#en' : 'picfit/privacy/';
-  document.title = en ? 'ITBIT LAB · PicFit Photo Compressor' : 'ITBIT LAB · PicFit 사진 용량 줄이기, 이미지 압축';
+  document.title = en ? 'ITBIT LAB · Routick Routine Timer & PicFit Photo Compressor' : 'ITBIT LAB · Routick 루틴 타이머와 PicFit 사진 압축';
 }
 let saved;
 try { saved = localStorage.getItem('language'); } catch {}
@@ -40,3 +40,13 @@ document.addEventListener('keydown', e => {
 });
 slider.oninput = () => slider.parentElement.style.setProperty('--split', slider.value + '%');
 slider.oninput();
+
+function updateRoutickOffer() {
+  const now = Date.now();
+  const start = Date.parse('2026-12-28T16:00:00+09:00');
+  const end = Date.parse('2027-01-11T16:00:00+09:00');
+  $('#routick-sale').hidden = now < start || now >= end;
+}
+updateRoutickOffer();
+window.addEventListener('pageshow', updateRoutickOffer);
+setInterval(updateRoutickOffer, 1000);
