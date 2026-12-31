@@ -16,7 +16,7 @@ function setLanguage(en) {
   slider.setAttribute('aria-label', en ? 'Original photo percentage' : '원본 사진 표시 비율');
   $('.compare img').alt = en ? 'Jeju coast' : '제주 해안 풍경';
   $('#privacy').href = en ? 'picfit/privacy/#en' : 'picfit/privacy/';
-  document.title = en ? 'ITBIT LAB · Routick Routine Timer & PicFit Photo Compressor' : 'ITBIT LAB · Routick 루틴 타이머와 PicFit 사진 압축';
+  document.title = en ? 'ITBIT LAB · Games and Utilities' : 'ITBIT LAB · 게임과 유틸리티';
 }
 let saved;
 try { saved = localStorage.getItem('language'); } catch {}

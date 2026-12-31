@@ -98,3 +98,11 @@ footer{flex-wrap:wrap}
 #routick-sale strong{color:#87efce}
 #routick-sale small,#routick-sale del{color:#b4c8c2}
 #routick .button{margin-top:20px}
+
+.home-categories{display:flex;gap:12px;flex-wrap:wrap}
+.home-categories .button:last-child{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+#games,#utilities{scroll-margin-top:80px}
+#utilities{margin-top:24px}
+.game-art{align-self:stretch;display:grid;place-items:center;padding:24px;background:#1e2440}
+.game-art img{width:min(160px,40vw);height:auto;border-radius:22%}
+.game-card .review-status{font-size:14px;color:var(--accent)}
