@@ -105,7 +105,7 @@ footer{flex-wrap:wrap}
 #utilities{margin-top:24px}
 .game-art{align-self:stretch;display:grid;place-items:center;padding:24px;background:#1e2440}
 .game-art img{width:min(160px,40vw);height:auto;border-radius:22%}
-.game-card .review-status{font-size:14px;color:var(--accent)}
+.game-card .button{margin-top:20px}
 
 #picfit-sale{border-color:var(--accent)}
 #picfit-sale strong{color:var(--accent)}

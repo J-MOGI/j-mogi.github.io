@@ -4,6 +4,7 @@ import {marked} from 'marked';
 const root = 'https://j-mogi.github.io';
 const blog = root + '/blog/';
 const store = 'https://play.google.com/store/apps/details?id=com.itbitlab.picfit';
+const gameStore = 'https://play.google.com/store/apps/details?id=com.itbitlab.noisyneighbor';
 const esc = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const posts = readdirSync('posts').filter(f => f.endsWith('.md')).map(file => {
   const [heading,meta,...body] = readFileSync('posts/'+file,'utf8').split(/\r?\n/);
@@ -80,7 +81,7 @@ for (const [i,p] of list.entries()) {
   <a class="kind" href="${sections[section(p)]}">← ${section(p)}　 /　 ${esc(p.category)}</a>
   <h1>${esc(p.title)}</h1><p class="by">ITBIT LAB　·　<time>${p.date}</time>　·　${section(p) === "게임" ? app(p) : routick ? "Routick 1.0.2" : "PicFit 1.0.4"}</p>
   <div class="copy">${content}</div>
-${section(p) === "게임" ? "" : routick ? `<aside hidden id="sale" data-end="2027-01-11T16:00:00+09:00"><p><strong>Routick Pro 출시 기념 50% 할인</strong><br>한국 평생 이용권 <del>9,900원</del> → <b>4,950원</b><br>2027년 1월 11일 오후 4시까지 (한국 시간)</p></aside>
+${section(p) === "게임" ? `<a class="install" href="${gameStore}"><img src="/assets/blog/noisyneighbor.png" width="54" height="54" alt=""><div>윗집 누구야? 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>` : routick ? `<aside hidden id="sale" data-end="2027-01-11T16:00:00+09:00"><p><strong>Routick Pro 출시 기념 50% 할인</strong><br>한국 평생 이용권 <del>9,900원</del> → <b>4,950원</b><br>2027년 1월 11일 오후 4시까지 (한국 시간)</p></aside>
   <a class="install" data-routick="blog_download" href="https://play.google.com/store/apps/details?id=com.itbitlab.routick"><img src="/routick/icon.png" width="54" height="54" alt=""><div>Routick 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>` : `<aside hidden id="sale"><a data-picfit="blog_promo" href="${store}"><img data-src="/assets/blog/cover-B.png" width="1080" height="1350" alt="PicFit Pro 출시 기념 50% 할인"></a><p>Pro 평생 이용권　<del>9,900원</del> → <b>4,950원</b><br>2027년 1월 5일 오전 10시 42분 종료 (한국 시간)</p></aside>
   <a class="install" data-picfit="blog_download" href="${store}"><img src="/assets/icon.png" width="54" height="54" alt=""><div>PicFit 무료 다운로드<br><small>Google Play · Android</small></div><span>↗</span></a>`}
   <a class="more" href="${next.path}"><span class="kind">다음 글 →</span><br>${esc(next.short)}</a></article>`;
