@@ -94,9 +94,9 @@ footer{flex-wrap:wrap}
 
 #routick{margin-bottom:24px;align-items:center;overflow:hidden;background:#102321}
 .routick-feature{width:100%;height:auto;display:block}
-#routick-sale{margin-top:20px;padding-left:14px;border-left:3px solid #72e9c2;line-height:1.7}
-#routick-sale strong{color:#87efce}
-#routick-sale small,#routick-sale del{color:#b4c8c2}
+.launch-offer{margin-top:20px;padding-left:14px;border-left:3px solid #72e9c2;line-height:1.7}
+.launch-offer strong{color:#87efce}
+.launch-offer small,.launch-offer del{color:#b4c8c2}
 #routick .button{margin-top:20px}
 
 .home-categories{display:flex;gap:12px;flex-wrap:wrap}
@@ -106,3 +106,6 @@ footer{flex-wrap:wrap}
 .game-art{align-self:stretch;display:grid;place-items:center;padding:24px;background:#1e2440}
 .game-art img{width:min(160px,40vw);height:auto;border-radius:22%}
 .game-card .review-status{font-size:14px;color:var(--accent)}
+
+#picfit-sale{border-color:var(--accent)}
+#picfit-sale strong{color:var(--accent)}

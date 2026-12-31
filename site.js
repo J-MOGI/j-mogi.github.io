@@ -41,12 +41,13 @@ document.addEventListener('keydown', e => {
 slider.oninput = () => slider.parentElement.style.setProperty('--split', slider.value + '%');
 slider.oninput();
 
-function updateRoutickOffer() {
+const offers = document.querySelectorAll('.launch-offer');
+function updateOffers() {
   const now = Date.now();
-  const start = Date.parse('2026-12-28T16:00:00+09:00');
-  const end = Date.parse('2027-01-11T16:00:00+09:00');
-  $('#routick-sale').hidden = now < start || now >= end;
+  for (const offer of offers) {
+    offer.hidden = now < Date.parse(offer.dataset.start) || now >= Date.parse(offer.dataset.end);
+  }
 }
-updateRoutickOffer();
-window.addEventListener('pageshow', updateRoutickOffer);
-setInterval(updateRoutickOffer, 1000);
+updateOffers();
+window.addEventListener('pageshow', updateOffers);
+setInterval(updateOffers, 1000);
