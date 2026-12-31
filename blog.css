@@ -96,3 +96,7 @@ header .actions a:first-child{display:none}
 #toc strong{grid-row:2;grid-column:1/-1;font-size:15px}
 #topics button{font-size:13px;padding:7px 10px}
 }
+
+.sections{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.sections a{padding:10px 18px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+.sections a[aria-current=page]{background:var(--blue);border-color:var(--blue);color:white}
